@@ -7,7 +7,8 @@ const SOCIALS = {
     instagram: 'https://www.instagram.com/rai.moraesht',
     telegram:  'https://t.me/Rayane_leite',
     x:         'https://x.com/raiane_leit',
-    facebook:  'https://www.facebook.com/share/18UeksBW8A'
+    facebook:  'https://www.facebook.com/share/18UeksBW8A',
+    tiktok:    'https://www.tiktok.com/@rayane.pq'
 };
 
 const TIMINGS = { ROTATION_MS: 400, FADE_MS: 300, RIPPLE_MS: 600 };
