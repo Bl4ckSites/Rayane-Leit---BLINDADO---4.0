@@ -4,7 +4,7 @@
 'use strict';
 
 const SOCIALS = {
-    instagram: 'https://www.instagram.com/rai.moraesht',
+    instagram: 'https://www.instagram.com/rayane.pq',
     telegram:  'https://t.me/Rayane_leite',
     x:         'https://x.com/raiane_leit',
     facebook:  'https://www.facebook.com/share/18UeksBW8A',
