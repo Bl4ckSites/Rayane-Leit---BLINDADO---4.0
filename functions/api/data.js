@@ -7,7 +7,6 @@ export async function onRequest(context) {
     }
 
     const ua     = request.headers.get('User-Agent') || '';
-    const cookie = request.headers.get('Cookie')    || '';
 
     const KNOWN_BOT_RE = /facebookexternalhit|meta-externalagent|meta-externalfetcher|facebot|instagramexternalhit|spider|crawler|scraper|python-requests|curl\/|wget\/|httpclient|go-http-client|node-fetch|axios\/|okhttp\/|headlesschrome|phantomjs|puppeteer|selenium/i;
     
@@ -15,12 +14,9 @@ export async function onRequest(context) {
         return new Response('Not Found', { status: 404 });
     }
 
-    const isInstagramWebView = /instagram/i.test(ua);
-    const hasClearance = /(^|;\s*)cf_clearance=/.test(cookie);
-
-    if (!hasClearance && !isInstagramWebView) {
-        return new Response('Not Found', { status: 404 });
-    }
+    // Verificação por cookie cf_clearance REMOVIDA: visitantes reais (qualquer navegador,
+    // primeira visita, cookies bloqueados, WebViews) agora recebem os dados normalmente.
+    // A barreira contra robôs conhecidos (KNOWN_BOT_RE acima) continua ativa.
 
     // ⚠️ ATENÇÃO MÁXIMA AQUI: A string Base64 precisa estar em UMA ÚNICA LINHA, entre aspas.
     // Se você deu Enter no meio dela, o build vai falhar com "Unexpected export".
