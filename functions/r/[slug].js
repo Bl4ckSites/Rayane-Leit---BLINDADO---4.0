@@ -26,7 +26,6 @@ export async function onRequest(context) {
 
     const slug   = String(params.slug || '').toLowerCase();
     const ua     = request.headers.get('User-Agent') || '';
-    const cookie = request.headers.get('Cookie')    || '';
 
     // 1) Bloqueio de bots conhecidos
     const KNOWN_BOT_RE = /facebookexternalhit|meta-externalagent|meta-externalfetcher|facebot|instagramexternalhit|spider|crawler|scraper|python-requests|curl\/|wget\/|httpclient|go-http-client|node-fetch|axios\/|okhttp\/|headlesschrome|phantomjs|puppeteer|selenium/i;
@@ -34,13 +33,8 @@ export async function onRequest(context) {
         return new Response('Not Found', { status: 404 });
     }
 
-    // 2) Verificação Simples do Instagram
-    const isInstagramWebView = /instagram/i.test(ua);
-    const hasClearance = /(^|;\s*)cf_clearance=/.test(cookie);
-
-    if (!hasClearance && !isInstagramWebView) {
-        return new Response('Not Found', { status: 404 });
-    }
+    // 2) Verificação por cookie cf_clearance REMOVIDA: qualquer visitante real pode seguir o link.
+    //    A barreira contra robôs conhecidos (passo 1) continua ativa.
 
     // 3) Resolve o link final
     let target = null;
